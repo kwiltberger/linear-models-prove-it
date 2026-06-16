@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 6 Week 2 Prove It - Linear Models</title>
+
+  <style>
+    :root {
+      --navy:#0f2d44;
+      --blue:#2f80a8;
+      --light-blue:#f0f7fb;
+      --green:#3ca65c;
+      --light-green:#eefaf1;
+      --yellow:#f2b705;
+      --light-yellow:#fff8e6;
+      --purple:#9c64a6;
+      --light-purple:#f3e5f5;
+      --border:#d6e6ef;
+      --text:#1f2933;
+      --red:#b42318;
+      --light-red:#fff0f0;
+    }
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:linear-gradient(135deg, #f0f7fb, #eefaf1);
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    .page {
+      max-width:1050px;
+      margin:0 auto;
+      padding:20px;
+    }
+
+    .header {
+      background:var(--navy);
+      color:white;
+      padding:28px;
+      border-radius:16px;
+      text-align:center;
+      box-shadow:0 8px 20px rgba(15,45,68,0.18);
+    }
+
+    .header h1 {
+      margin:0;
+      font-size:34px;
+    }
+
+    .header p {
+      margin:8px 0 0;
+      font-size:18px;
+    }
+
+    .card {
+      background:white;
+      border:1px solid var(--border);
+      border-left:8px solid var(--blue);
+      padding:18px;
+      border-radius:14px;
+      margin-top:18px;
+      box-shadow:0 6px 16px rgba(15,45,68,0.08);
+    }
+
+    .yellow { background:var(--light-yellow); border-left-color:var(--yellow); }
+    .green { background:var(--light-green); border-left-color:var(--green); }
+    .purple { background:var(--light-purple); border-left-color:var(--purple); }
+
+    h2, h3 { color:var(--navy); }
+
+    button {
+      background:var(--navy);
+      color:white;
+      border:none;
+      padding:12px 18px;
+      border-radius:10px;
+      font-weight:bold;
+      cursor:pointer;
+      margin-top:10px;
+      font-size:15px;
+    }
+
+    button:hover { opacity:0.9; }
+
+    input, textarea {
+      width:100%;
+      padding:10px;
+      margin-top:8px;
+      border:1px solid var(--border);
+      border-radius:8px;
+      font-size:16px;
+      font-family:Arial, sans-serif;
+    }
+
+    textarea {
+      min-height:90px;
+      resize:vertical;
+    }
+
+    .hidden { display:none; }
+
+    .problem-box {
+      background:white;
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:14px;
+      margin:12px 0;
+    }
+
+    .equation {
+      background:var(--light-blue);
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:14px;
+      text-align:center;
+      font-size:26px;
+      font-weight:bold;
+      color:var(--navy);
+      margin:12px 0;
+    }
+
+    .feedback {
+      display:none;
+      padding:12px;
+      border-radius:10px;
+      margin-top:12px;
+      font-weight:bold;
+    }
+
+    .feedback.good {
+      display:block;
+      background:var(--light-green);
+      border-left:8px solid var(--green);
+    }
+
+    .feedback.bad {
+      display:block;
+      background:var(--light-red);
+      border-left:8px solid var(--red);
+      color:var(--red);
+    }
+
+    .code {
+      font-size:26px;
+      font-weight:bold;
+      background:white;
+      border:2px dashed var(--purple);
+      padding:16px;
+      border-radius:12px;
+      text-align:center;
+      margin-top:14px;
+    }
+
+    .small { font-size:14px; }
+
+    @media (max-width:700px) {
+      .header h1 { font-size:28px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header class="header">
+      <h1>Unit 6 Week 2 Prove It!</h1>
+      <p>Linear Models: Create, Interpret, and Explain</p>
+    </header>
+
+    <section id="intro" class="card yellow">
+      <h2>Directions</h2>
+      <p>Record your screen while completing this activity. Explain your thinking out loud as you work.</p>
+      <p>You will complete two tasks:</p>
+      <p><strong>Part 1:</strong> Use a randomly generated word problem to write a linear equation and interpret the slope and y-intercept.</p>
+      <p><strong>Part 2:</strong> Use a randomly generated equation to create your own real-world scenario and explain the meaning of the slope and y-intercept.</p>
+      <p>When both parts are complete, you will receive a completion code.</p>
+      <button onclick="startActivity()">Start Prove It</button>
+    </section>
+
+    <section id="activity" class="hidden">
+
+      <div class="card green">
+        <h2>Part 1: Build a Linear Model from a Word Problem</h2>
+
+        <div class="problem-box">
+          <p id="wordProblem"></p>
+        </div>
+
+        <p><strong>1. Write the linear equation.</strong></p>
+        <input id="equationAnswer" placeholder="Example: y = 8x + 12">
+
+        <p><strong>2. What is the slope?</strong></p>
+        <input id="slopeAnswer" placeholder="Example: 8">
+
+        <p><strong>3. What does the slope mean in this situation?</strong></p>
+        <textarea id="slopeMeaning" placeholder="Explain the rate of change in context."></textarea>
+
+        <p><strong>4. What is the y-intercept?</strong></p>
+        <input id="interceptAnswer" placeholder="Example: 12">
+
+        <p><strong>5. What does the y-intercept mean in this situation?</strong></p>
+        <textarea id="interceptMeaning" placeholder="Explain the starting value in context."></textarea>
+
+        <p><strong>6. Use your equation to predict the total when x = <span id="predictionX"></span>.</strong></p>
+        <input id="predictionAnswer" placeholder="Type the predicted y-value">
+      </div>
+
+      <div class="card purple">
+        <h2>Part 2: Create a Scenario from an Equation</h2>
+
+        <p>Use the equation below to create a realistic word problem scenario.</p>
+
+        <div id="givenEquation" class="equation"></div>
+
+        <p><strong>7. Create a real-world scenario that matches the equation.</strong></p>
+        <textarea id="scenarioAnswer" placeholder="Example: A gym charges a starting fee plus a monthly cost..."></textarea>
+
+        <p><strong>8. What does the slope mean in your scenario?</strong></p>
+        <textarea id="createdSlopeMeaning" placeholder="Explain what the slope represents."></textarea>
+
+        <p><strong>9. What does the y-intercept mean in your scenario?</strong></p>
+        <textarea id="createdInterceptMeaning" placeholder="Explain what the y-intercept represents."></textarea>
+
+        <button onclick="checkAnswers()">Submit Prove It</button>
+        <div id="feedback" class="feedback"></div>
+      </div>
+
+    </section>
+
+    <section id="complete" class="card purple hidden">
+      <h2>Prove It Complete!</h2>
+      <p>You completed the Linear Models Prove It activity.</p>
+      <p>Show this completion code at the end of your screen recording:</p>
+      <div id="completionCode" class="code"></div>
+      <p class="small">Your teacher may ask you to include this code with your submission.</p>
+    </section>
+
+  </div>
+
+  <script>
+    let data = {};
+
+    const contexts = [
+      {
+        item: "kayak rental company",
+        start: "equipment fee",
+        unit: "hour",
+        xLabel: "hours",
+        yLabel: "total cost",
+        rateOptions: [6, 8, 10, 12],
+        startOptions: [10, 12, 15, 20]
+      },
+      {
+        item: "taxi company",
+        start: "starting fee",
+        unit: "mile",
+        xLabel: "miles",
+        yLabel: "total cost",
+        rateOptions: [2, 3, 4, 5],
+        startOptions: [4, 5, 6, 8]
+      },
+      {
+        item: "gym membership",
+        start: "sign-up fee",
+        unit: "month",
+        xLabel: "months",
+        yLabel: "total cost",
+        rateOptions: [10, 12, 15, 20],
+        startOptions: [20, 25, 30, 35]
+      },
+      {
+        item: "party venue",
+        start: "reservation fee",
+        unit: "guest",
+        xLabel: "guests",
+        yLabel: "total cost",
+        rateOptions: [8, 10, 12, 15],
+        startOptions: [25, 30, 40, 50]
+      },
+      {
+        item: "phone plan",
+        start: "activation fee",
+        unit: "month",
+        xLabel: "months",
+        yLabel: "total cost",
+        rateOptions: [9, 12, 15, 18],
+        startOptions: [10, 20, 25, 30]
+      }
+    ];
+
+    function randChoice(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function normalize(text) {
+      return text.toLowerCase().replace(/\s+/g, "").replace(/−/g, "-");
+    }
+
+    function equationText(m, b) {
+      if (b > 0) return `y=${m}x+${b}`;
+      if (b < 0) return `y=${m}x-${Math.abs(b)}`;
+      return `y=${m}x`;
+    }
+
+    function parseNumber(value) {
+      value = value.trim().replace("−", "-");
+      if (value.includes("/")) {
+        const parts = value.split("/");
+        return Number(parts[0]) / Number(parts[1]);
+      }
+      return Number(value);
+    }
+
+    function hasEnoughWords(text, minWords) {
+      return text.trim().split(/\s+/).filter(Boolean).length >= minWords;
+    }
+
+    function startActivity() {
+      const context = randChoice(contexts);
+      const rate = randChoice(context.rateOptions);
+      const start = randChoice(context.startOptions);
+      const predictionX = randChoice([4, 5, 6, 7, 8]);
+
+      const givenRate = randChoice([4, 5, 6, 8, 10, 12, 15, 20]);
+      const givenStart = randChoice([10, 15, 20, 25, 30, 40, 50]);
+
+      data = {
+        context,
+        rate,
+        start,
+        predictionX,
+        predictionY: rate * predictionX + start,
+        givenRate,
+        givenStart
+      };
+
+      document.getElementById("intro").classList.add("hidden");
+      document.getElementById("activity").classList.remove("hidden");
+
+      document.getElementById("wordProblem").innerHTML =
+        `A <strong>${context.item}</strong> charges a one-time <strong>${context.start}</strong> of <strong>$${start}</strong> plus <strong>$${rate}</strong> per ${context.unit}. Let <strong>x</strong> represent the number of ${context.xLabel}, and let <strong>y</strong> represent the ${context.yLabel}.`;
+
+      document.getElementById("predictionX").textContent = predictionX;
+      document.getElementById("givenEquation").textContent = `y = ${givenRate}x + ${givenStart}`;
+    }
+
+    function checkAnswers() {
+      const feedback = document.getElementById("feedback");
+      const errors = [];
+
+      const equationAnswer = normalize(document.getElementById("equationAnswer").value);
+      const correctEquation = normalize(equationText(data.rate, data.start));
+
+      if (equationAnswer !== correctEquation) {
+        errors.push("Check your equation for Part 1.");
+      }
+
+      const slopeAnswer = parseNumber(document.getElementById("slopeAnswer").value);
+      if (slopeAnswer !== data.rate) {
+        errors.push("Check your slope for Part 1.");
+      }
+
+      const interceptAnswer = parseNumber(document.getElementById("interceptAnswer").value);
+      if (interceptAnswer !== data.start) {
+        errors.push("Check your y-intercept for Part 1.");
+      }
+
+      const predictionAnswer = parseNumber(document.getElementById("predictionAnswer").value);
+      if (predictionAnswer !== data.predictionY) {
+        errors.push("Check your prediction calculation.");
+      }
+
+      const slopeMeaning = document.getElementById("slopeMeaning").value;
+      const interceptMeaning = document.getElementById("interceptMeaning").value;
+      const scenarioAnswer = document.getElementById("scenarioAnswer").value;
+      const createdSlopeMeaning = document.getElementById("createdSlopeMeaning").value;
+      const createdInterceptMeaning = document.getElementById("createdInterceptMeaning").value;
+
+      if (!hasEnoughWords(slopeMeaning, 6)) {
+        errors.push("Explain the slope meaning in a complete sentence.");
+      }
+
+      if (!hasEnoughWords(interceptMeaning, 6)) {
+        errors.push("Explain the y-intercept meaning in a complete sentence.");
+      }
+
+      if (!hasEnoughWords(scenarioAnswer, 12)) {
+        errors.push("Create a more complete real-world scenario for Part 2.");
+      }
+
+      if (!hasEnoughWords(createdSlopeMeaning, 6)) {
+        errors.push("Explain what the slope means in your created scenario.");
+      }
+
+      if (!hasEnoughWords(createdInterceptMeaning, 6)) {
+        errors.push("Explain what the y-intercept means in your created scenario.");
+      }
+
+      if (errors.length === 0) {
+        feedback.className = "feedback good";
+        feedback.innerHTML = "Great work! Your responses are complete.";
+        document.getElementById("complete").classList.remove("hidden");
+        document.getElementById("completionCode").textContent =
+          `MODEL-${data.rate}${data.start}-${Math.floor(1000 + Math.random() * 9000)}`;
+      } else {
+        feedback.className = "feedback bad";
+        feedback.innerHTML = errors.join("<br>");
+      }
+    }
+  </script>
+</body>
+</html>
